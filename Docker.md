@@ -41,13 +41,60 @@ sudo status docker
 ```
 
 ```
+[host]
 sudo docker run -i -t ubuntu:14.04 /bin/bash
+[docker]
+apt-get update && apt-get upgrade -y
+apt-get install apache2
+Ctrp-p Ctrl-q
+docker stop ubuntu01
 ```
 
-docker run でコンテナ生成コンテナ起動
-docker stop でコンテナ停止
-docker start でコンテナ起動
-docker rm でコンテナ削除
+## コンテナのライフサイクル
+- docker run でコンテナ生成コンテナ起動
+- docker stop でコンテナ停止
+- docker start でコンテナ起動
+- docker rm でコンテナ削除
+
+## dockerでApacheを起動してみよう
+
+- Vagrantfileを編集
+
+```
+# config.vm.network :forwarded_port, guest: 80, host: 10100
+config.vm.network :forwarded_port, guest: 8000, host: 10100
+```
+
+- dockerのイメージ保存
+
+```
+[host]
+docker start ubuntu01
+docker attach ubuntu01
+docker commit ubuntu01 vagrant/apache2:ver1.0
+docker rm ubuntu01
+docker images vagrant/apache2
+docker rm ubuntu01
+docker run -it -p 8000:80 --name web01 vagrant/apache2:ver1.0 /bin/bash
+[docker]
+echo 'Hello, Docker' > /var/www/html/index.html
+service apache2 start
+Ctrl-p Ctrl-q でホストOSに戻る
+```
+
+- ブラウザで 133.92.147.245:10100にアクセス
+- 書き込んだ内容が表示されていることを確認
+
+- dockerのApacheのアクセスログを書く
+
+```
+[host]
+vagrant diff web01
+docker cp web01:/var/log/apache2 tmp
+cat tmp/access.log
+```
+
+#Dockerhub
 
 # 参考資料
   - [Docker実践入門](http://gihyo.jp/book/2015/978-4-7741-7654-3)
