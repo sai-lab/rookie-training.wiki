@@ -1,4 +1,4 @@
-# 第1回 Vagrant, Ansible編 その1
+# Vagrant入門
 ## vagrantとは
 
 - 一言で言えば「仮想マシンを簡単に構築できるソフトウェア」
@@ -203,3 +203,20 @@ emacs Vagrantfile
 - `vagrant status` : VMの状態確認
 - `vagrant ssh` : VMに接続
 - `vagrant ssh-config` : VMのssh設定を確認
+
+## Vagrant ユーザ
+
+- Vagrantの初期ユーザはvagrant
+- パスワードもvagrant
+- `vagrant ssh`などで公開鍵認証に失敗するとパスワード認証になる
+- VMを他の人からもアクセスできる場所に設置するときはパスワードを変更しておくべき
+
+## Vagrant の使いどころ
+
+- 仮想クライアントなどでたまに研究で使う
+- 気軽に開発できるLinux環境を作るため  
+-> RubyやGo, Apache(?)などを開発することがあるがWindows上でやるのは厳しい
+- サーバ管理を学べる環境を作るため
+-> ファイアウォールやsamba, サーバのメンテなど管理する方法を身に付けて欲しい  
+   (この辺りの勉強会もしたい)
+- Ansibleなどの構成管理ツールのデバックを行うため
